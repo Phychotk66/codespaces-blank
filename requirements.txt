@@ -1,0 +1,77 @@
+# Turkey VoIP Solution - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core VoIP Libraries (Choose based on your implementation)
+# ============================================
+
+# Option 1: pyVoIP (Recommended - easiest to install)
+pyVoIP>=1.6.8
+
+# Option 2: PySIPio (Modern async implementation)
+PySIPio>=1.8.0
+
+# Option 3: PJSIP (Uncomment if using - requires manual build on some systems)
+# pjsua>=2.13
+
+# Utility Libraries
+# ============================================
+python-dotenv>=1.0.0      # For environment variable management
+asyncio>=3.4.3            # For async implementations (PySIPio)
+
+# GUI & Packaging (optional)
+# ============================================
+# The GUI uses Tkinter (stdlib). On Debian/Ubuntu install the system packages:
+#   sudo apt-get install -y python3-tk xvfb
+# For packaging the GUI into a standalone executable consider:
+pyinstaller>=5.11.0       # Optional: bundle into standalone executables (pyinstaller)
+pyvirtualdisplay>=3.0.0   # Optional: start virtual display (Xvfb) in headless environments
+
+
+# Optional: Audio Processing
+# ============================================
+pyaudio>=0.2.13           # For audio input/output
+# For WAV file handling: use Python's stdlib `wave` module (do NOT install PyPI package `wave` — it pulls in `mysql-python`).
+# If you need extra features, consider third-party packages like `soundfile` or `pydub` instead.
+audioop-lts>=0.2.1; python_version>="3.13"  # Audio operations (only for Python >= 3.13; Python <3.13 can use stdlib `audioop`)
+
+# Optional: Advanced Features
+# ============================================
+requests>=2.31.0          # For API calls to provider dashboards
+twilio>=8.10.0            # If using Twilio as provider
+
+# Testing & Development
+# ============================================
+pytest>=7.4.0             # For unit testing
+pytest-asyncio>=0.21.0    # For async testing
+
+# Platform-specific notes:
+# ========================
+# 
+# Windows:
+#   - pyaudio may require: pip install pipwin && pipwin install pyaudio
+#   - PJSIP requires Visual Studio build tools
+#
+# Linux (Ubuntu/Debian):
+#   - Install build dependencies: sudo apt-get update && sudo apt-get install -y portaudio19-dev python3-dev build-essential python3-tk
+#   - If you see ALSA-related errors, also install: libasound2-dev
+#
+# macOS:
+#   - Install PortAudio: brew install portaudio
+#   - Then install pyaudio: pip install pyaudio
+#   - If pip can't find headers, point to Homebrew include dirs or install wheels from binaries
+#
+# Alternative (avoid compiling pyaudio):
+#   - Use `sounddevice` (`pip install sounddevice`) or `soundfile` (`pip install soundfile`) which are often easier to install
+#
+# PJSIP Installation (if needed):
+# ================================
+# Linux/Mac:
+#   wget http://www.pjsip.org/release/2.13/pjproject-2.13.tar.bz2
+#   tar -xf pjproject-2.13.tar.bz2
+#   cd pjproject-2.13
+#   ./configure && make dep && make
+#   cd pjsip-apps/src/python
+#   python setup.py install
+#
+# Windows:
+#   Follow detailed guide at: https://www.pjsip.org/using.htm
